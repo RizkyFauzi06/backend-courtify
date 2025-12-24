@@ -2,9 +2,6 @@ import 'dart:io';
 import 'package:dart_frog/dart_frog.dart';
 import 'package:mysql_client/mysql_client.dart';
 
-// Endpoint: POST /pemesanan/[id]/batal
-// Tujuan: Customer membatalkan pesanan sendiri (hanya jika belum bayar)
-
 Future<Response> onRequest(RequestContext context, String id) async {
   //Hanya izinkan POST
   if (context.request.method != HttpMethod.post) {

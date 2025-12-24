@@ -45,7 +45,7 @@ Future<Response> onRequest(RequestContext context) async {
       {'url': publicUrl, 'id': userId},
     );
 
-    // 8. Kirim balasan sukses
+    // Kirim balasan sukses
     return Response.json(
       body: {
         'message': 'Foto profil berhasil di-upload.',

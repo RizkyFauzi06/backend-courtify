@@ -41,6 +41,8 @@ Future<Response> onRequest(RequestContext context) async {
       'Nama_lengkap': row.colByName('Nama_lengkap'),
       'Email': row.colByName('Email'),
       'Url_ktp': row.colByName('Url_ktp'),
+      'Nama_bisnis': row.colByName('Nama_bisnis'),
+      'Alasan': row.colByName('Alasan'),
     };
   }).toList();
 

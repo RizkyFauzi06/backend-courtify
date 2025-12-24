@@ -4,10 +4,6 @@ import 'package:dotenv/dotenv.dart';
 Handler middleware(Handler handler) {
   return (context) async {
     print('Middleware "Satpam Cron Job" berjalan...');
-
-    // 1. Ambil .env
-    // Kita gunakan try-catch kecil di sini kalau provider belum siap
-    // (meskipun seharusnya sudah siap dari root middleware)
     String? cronSecret;
     try {
       final env = context.read<DotEnv>();
@@ -25,10 +21,10 @@ Handler middleware(Handler handler) {
           statusCode: 500, body: {'error': 'Konfigurasi server error.'});
     }
 
-    // 2. Ambil header
+    // Ambil header
     final requestSecret = context.request.headers['x-cron-secret'];
 
-    // 3. Bandingkan
+    // Bandingkan
     if (requestSecret != cronSecret) {
       return Response.json(
         statusCode: 401, // Unauthorized
@@ -36,7 +32,7 @@ Handler middleware(Handler handler) {
       );
     }
 
-    // 4. LOLOS!
+    // LOLOS!
     return handler(context);
   };
 }

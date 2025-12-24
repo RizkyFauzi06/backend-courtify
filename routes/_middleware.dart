@@ -2,12 +2,16 @@ import 'package:dart_frog/dart_frog.dart';
 import 'package:dotenv/dotenv.dart';
 import 'package:mysql_client/mysql_client.dart';
 
-// 1. Inisialisasi Global agar jalan sekali saat server nyala
-final _env = DotEnv(includePlatformEnvironment: true)..load(); // mendeclare _env dan membaca envirounment project
-late final MySQLConnectionPool _pool; // mendeclare mysqlconnect sebagai _pool dan di isi nanti
-bool _poolSudahDibuat = false; // ide agar fungsi membuat tabel dll hanya sekali saja jalanya
+// Inisialisasi Global agar jalan sekali saat server nyala
+final _env = DotEnv(includePlatformEnvironment: true)
+  ..load(); // mendeclare _env dan membaca envirounment project
+late final MySQLConnectionPool
+    _pool; // mendeclare mysqlconnect sebagai _pool dan di isi nanti
+bool _poolSudahDibuat =
+    false; // ide agar fungsi membuat tabel dll hanya sekali saja jalanya
 
-Handler middleware(Handler handler) { //
+Handler middleware(Handler handler) {
+  //
   return (context) async {
     try {
       if (!_poolSudahDibuat) {

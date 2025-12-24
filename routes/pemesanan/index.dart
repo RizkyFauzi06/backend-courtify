@@ -137,7 +137,7 @@ Future<Response> onRequest(RequestContext context) async {
       // Kita cari apakah ada jadwal yang
       final overlap = await pool.execute(
         '''
-        SELECT * FROM Pemesanan ()
+        SELECT * FROM Pemesanan
         WHERE Id_lapangan = :lid
           -- Cek Waktu (Time Intersection Logic)
           AND :mulai < Waktu_selesai
@@ -200,8 +200,8 @@ Future<Response> onRequest(RequestContext context) async {
         statusCode: 201,
         body: {
           'message': 'Booking berhasil',
-          'id_pemesanan_baru': result.lastInsertID
-              .toInt(), // PENTING: Harus int
+          'id_pemesanan_baru':
+              result.lastInsertID.toInt(), // PENTING: Harus int
           'total_harga': totalHarga,
           'jumlah_dp_wajib': jumlahDp,
           'batas_waktu_pembayaran': kedaluwarsaPada,
